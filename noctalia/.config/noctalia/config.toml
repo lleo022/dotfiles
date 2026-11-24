@@ -39,6 +39,10 @@ warning_threshold = 20
 [control_center.calendar]
 show_events_card = false
 
+# Needs the local patch branch build (~/noctalia-shell local/bt-hide-unnamed); see ~/sysadmin/noctalia/README.md.
+[control_center.bluetooth]
+hide_unnamed_devices = true
+
 # Keep every field: a behavior defined here replaces the built-in one entirely (no per-field defaults).
 [idle]
 behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
