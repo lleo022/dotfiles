@@ -10,6 +10,7 @@ environment {
 // Spawn processes on startup
 spawn-at-startup "noctalia" // Noctalia Shell
 spawn-at-startup "xwayland-satellite"
+spawn-at-startup "/usr/local/bin/power-switch.sh" // Apply AC/battery profile, LEDs, refresh rate at login
 spawn-sh-at-startup "gnome-keyring-daemon --start --components=secrets,ssh,pkcs11" // Gnome Keyring for VSCode
 spawn-sh-at-startup "env XDG_MENU_PREFIX=arch- kbuildsycoca6"
 // Note that running niri as a session supports xdg-desktop-autostart,
@@ -449,8 +450,8 @@ binds {
 
 // --- MISC ---
 debug {
-    render-drm-device "/dev/dri/renderD129"
-    ignore-drm-device "/dev/dri/renderD128"
+    render-drm-device "/dev/dri/by-path/pci-0000:65:00.0-render" // AMD iGPU (stable path)
+    ignore-drm-device "/dev/dri/by-path/pci-0000:64:00.0-render" // NVIDIA dGPU (stable path)
 }
 
 gestures {
