@@ -74,7 +74,9 @@ input {
 // --- OUTPUT & DISPLAY ---
 // Find output names via `niri msg outputs` (e.g., "eDP-1")
 // https://yalter.github.io/niri/Configuration:-Outputs
-output "eDP-2" {
+// Internal panel, matched by make/model/serial (two spaces: the model ends in a space).
+// Its connector name (eDP-1/eDP-2) flips with GPU driver probe order (see ~/sysadmin/hybrid-gpu).
+output "Samsung Display Corp. ATNA60DL04-0  Unknown" {
     mode "2560x1600@240.000" // Format: "<width>x<height>@<refresh rate>". FPS defaults to highest.
     scale 1.5 // Use interger or fractional scale (1.5 == 150%).
     transform "normal" // Rotate the output counter-clockwise (normal, 90, 180, 270, flipped, flipped-90, flipped-180 and flipped-270).
@@ -251,8 +253,9 @@ binds {
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
     // Brightness key mappings for brightnessctl.
-    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "brightnessctl -d amdgpu_bl2 set +5%"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl -d amdgpu_bl2 set 5%-"; }
+    // Wildcard: the amdgpu_blN number flips with GPU driver probe order (see ~/sysadmin/hybrid-gpu).
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "brightnessctl -d 'amdgpu_bl*' set +5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "brightnessctl -d 'amdgpu_bl*' set 5%-"; }
 
 
     // #"WINDOW MANAGEMENT"

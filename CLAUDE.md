@@ -43,6 +43,7 @@ Noctalia writes theme files that are gitignored and must stay untracked:
 - Validate: `noctalia config validate` (merged) or `noctalia config validate <file>`.
 - Personal/machine-specific values (location address, lockscreen greeting, `shell.avatar_path`) live in gitignored `local.toml` beside `config.toml`; Noctalia deep-merges all `*.toml` in the dir. Keep personal data and specific image paths out of `config.toml`. Without `local.toml`, Noctalia falls back to the AccountsService avatar.
 - Wallpaper: the actual wallpaper lives only in `settings.toml` (UI picks). `config.toml` sets `wallpaper.default.path = "color:#000000"` as a portable solid-black fallback; don't put image paths there.
+- Lockscreen widget `output =` must be the panel model token `"ATNA60DL04-0"`, never `eDP-1`/`eDP-2` (they flip between boots) and never niri's full make/model string (Noctalia doesn't match it). The widget editor writes the connector back; see `~/sysadmin/hybrid-gpu/README.md`.
 - Paths in config may use `~` (expanded by Noctalia). Never track `wallpaper.last` / `wallpaper.monitors.*` (runtime picks).
 - Don't trim `[idle.behavior.*]` entries to only changed keys: a defined behavior replaces the built-in one wholesale (action/timeout become empty/0). Verify cleanups by diffing `noctalia config export full` before/after.
 - Old v4 files (`settings.json`, `colors.json`, `plugins/`) are not used by v5; don't recreate them.
@@ -57,4 +58,7 @@ Validate after editing (niri also hot-reloads on save and logs parse errors):
 niri validate -c niri/.config/niri/config.kdl
 ```
 
-Output names (e.g. `eDP-2`) come from `niri msg outputs`.
+Output names (e.g. `eDP-2`) come from `niri msg outputs`. For the internal
+panel use its make/model name (`"Samsung Display Corp. ATNA60DL04-0  Unknown"`,
+two spaces), not the connector: `eDP-1`/`eDP-2` and `amdgpu_bl1`/`amdgpu_bl2`
+flip with GPU driver probe order (see `~/sysadmin/hybrid-gpu/README.md`).
