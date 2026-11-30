@@ -21,9 +21,9 @@ noto-fonts-cjk
 noto-fonts-emoji
 nvidia-prime
 paru
+plasma-integration
 playerctl
 power-profiles-daemon
-qt6ct-kde
 qt6-wayland
 rog-control-center
 sdbus-cpp

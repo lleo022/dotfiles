@@ -24,7 +24,6 @@ ollama-cuda
 plasma-browser-integration
 plasma-desktop
 plasma-firewall
-plasma-integration
 plasma-nm
 plasma-pa
 plasma-thunderbolt

@@ -1,0 +1,7 @@
+# Make Dolphin, not Nautilus, the "show in folder" file manager.
+# Overrides /usr/share/dbus-1/services/org.freedesktop.FileManager1.service (nautilus);
+# the session bus prefers ~/.local/share. See ~/sysadmin/kde-theming/README.md.
+[D-BUS Service]
+Name=org.freedesktop.FileManager1
+Exec=/usr/bin/dolphin --daemon
+SystemdService=plasma-dolphin.service
