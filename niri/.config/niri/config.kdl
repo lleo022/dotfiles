@@ -175,6 +175,7 @@ window-rule {
 
 window-rule {
     match app-id="^twintaillauncher$"
+    match app-id="^vesktop$"
     default-column-width { proportion 0.9; }
 }
 
