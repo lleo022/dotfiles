@@ -1,0 +1,5 @@
+{
+  "primary": "{{ colors.primary.default.hex }}",
+  "mode": "{{ mode }}",
+  "image": "{{ image | replace: "\\", "\\\\" | replace: "\"", "\\\"" | replace: "\n", "\\n" | replace: "\r", "\\r" | replace: "\t", "\\t" }}"
+}

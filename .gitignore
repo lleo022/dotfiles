@@ -8,3 +8,9 @@ kitty/.config/kitty/current-theme.conf
 
 # Personal Noctalia values
 noctalia/.config/noctalia/local.toml
+
+# ClearVision: generated files and personal machine settings (sources live in vesktop/).
+/noctalia/.config/noctalia/clearvision-template.toml
+/noctalia/.config/noctalia/templates/clearvision-palette.json
+/vesktop/.config/vesktop/themes/ClearVision-Noctalia.theme.css
+/vesktop/.config/vesktop/themes/clearvision/local.css

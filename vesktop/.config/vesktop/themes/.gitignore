@@ -1,0 +1,17 @@
+# Generated accent output and machine-specific wallpaper preferences.
+/ClearVision-Noctalia.theme.css
+/clearvision/local.css
+/clearvision/*.png
+/clearvision/*.jpg
+/clearvision/*.jpeg
+/clearvision/*.webp
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.avif
+*.gif
+/clearvision/noctalia/*.before.*
+/clearvision/noctalia/ClearVision.before-noctalia.css
+__pycache__/
+*.pyc
